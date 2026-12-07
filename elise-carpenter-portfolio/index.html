@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elise Carpenter Portfolio</title>
+<meta name="claude:search" content="A simple personal design portfolio website: printed textiles that shape themselves, plant-growth pattern studies, a coffee machine model, floor plans, a robot arm and a biomimicry design tool. Visitors scroll project sections of large photos with short captions and can enlarge any image. Minimal black-on-white layout with plenty of space, like a clean studio or product-design portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: quiet, simple, work speaks first
+   IDEA: a clean product lookbook: big pictures, one line of text each
+   PICTURE: the self-shaping fabric beside the name
+   COLOUR: white ground, near-black ink, light grey for frames; nothing else
+   TYPE: Inter only, four sizes; LAYOUT: 1200px column, generous gaps, two-up image grids that stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ededed);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e6e6e6,#2b2b2b);--tile:light-dark(#f5f5f4,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.015em}
+a{color:var(--ink)}a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:64px}
+.top b{font-weight:600;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--soft);padding:10px 0}.top nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(24px,4vw,56px) 0 clamp(56px,8vw,112px)}
+.hero h1{font-size:clamp(40px,5.6vw,68px)}
+.hero p{font-size:19px;color:var(--soft);margin:20px 0 0;max-width:28em}
+.hero .meta{font-size:14px;color:var(--soft);margin-top:20px}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{order:-1}}
+</style>
+<header class="top"><div class="wrap"><b>Elise Carpenter</b>
+<nav aria-label="Sections"><a href="#textiles">Textiles</a><a href="#pattern">Pattern</a><a href="#coffee">Coffee machine</a><a href="#cad">Plans &amp; CAD</a><a href="#tool">Design tool</a><a href="#about">About</a></nav></div></header>
+
+<div class="wrap"><section class="hero">
+  <div>
+    <h1>Elise Carpenter</h1>
+    <p>I design physical products from the material up: textiles that shape themselves, patterns drawn from how plants grow, a countertop appliance and home interiors.</p>
+    <div class="meta">B.S. Information Science, Cornell University, 2028</div>
+  </div>
+  <img src="img/lab_hex_proto2.jpg" alt="White TPU hexagons printed on pre-stretched mesh fabric, lifting it into a 3D form">
+</section></div>
+
+<style>
+.proj{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end;margin-bottom:28px}
+.head h2{font-size:clamp(28px,3.4vw,40px)}
+.head .role{font-size:14px;color:var(--soft);margin-top:10px}
+.head p{margin:0;color:var(--soft);max-width:34em}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.fig button{all:unset;cursor:zoom-in;display:block;background:var(--tile);border-radius:4px;overflow:hidden;aspect-ratio:4/3}
+.fig button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fig img{width:100%;height:100%;object-fit:cover;display:block}
+.fig.fit button{background:#fff}.fig.fit img{object-fit:contain;padding:12px}
+.fig.dark button{background:#212830}.fig.dark img{padding:0}
+.fig figcaption{font-size:14px;color:var(--soft)}
+.note{font-size:13.5px;color:var(--soft);margin:20px 0 0}
+@media(max-width:860px){.head{grid-template-columns:1fr}.grid.g3,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.grid.g3,.grid.g4{grid-template-columns:1fr}}
+</style>
+
+<section class="proj" id="textiles"><div class="wrap">
+  <div class="head">
+    <div><h2>Textiles that shape themselves</h2><div class="role">Jenny Sabin Design Lab, Cornell · Research Assistant · 2025–present</div></div>
+    <p>TPU printed onto pre-stretched fabric pulls the fabric into a 3D form when released. I designed the stretch frame, ran sample rounds and recorded the results.</p>
+  </div>
+  <div class="grid">
+    <figure class="fig"><button type="button" aria-label="Enlarge hexagon pattern"><img src="img/lab_hex_proto1.jpg" alt="Hexagon pattern after release, forming peaks and valleys" loading="lazy"></button><figcaption>Hexagon pattern, released</figcaption></figure>
+    <figure class="fig"><button type="button" aria-label="Enlarge spoke dome"><img src="img/lab_dome_spokes.jpg" alt="Printed spokes rising into a dome on released fabric" loading="lazy"></button><figcaption>Spoke dome sample</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge stretch frame"><img src="img/lab_frame_render2.jpg" alt="Render of the fabric stretch frame" loading="lazy"></button><figcaption>Stretch frame design</figcaption></figure>
+    <figure class="fig"><button type="button" aria-label="Enlarge pre-stretched fabric"><img src="img/lab_fabric_stretch.jpg" alt="Mesh fabric stretched on a cutting mat" loading="lazy"></button><figcaption>Fabric pre-stretched from 9 to 11 in.</figcaption></figure>
+  </div>
+  <p class="note">Team project with the Jenny Sabin Lab. Photos from lab documentation.</p>
+</div></section>
+
+<section class="proj" id="pattern"><div class="wrap">
+  <div class="head">
+    <div><h2>Pattern from plant growth</h2><div class="role">Rhino · Grasshopper · Kangaroo</div></div>
+    <p>I study how a flower sepal grows, test the rules in simulation, and turn them into print patterns for the fabric.</p>
+  </div>
+  <div class="grid g3">
+    <figure class="fig fit"><button type="button" aria-label="Enlarge simulation"><img src="img/lab_sepal_kangaroo.jpg" alt="Simulated dome from sepal cell data" loading="lazy"></button><figcaption>Simulation</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge print pattern"><img src="img/lab_sepal_printfile.jpg" alt="Flat print pattern generated from the simulation" loading="lazy"></button><figcaption>Print pattern</figcaption></figure>
+    <figure class="fig"><button type="button" aria-label="Enlarge printed result"><img src="img/lab_sepal_deployed.jpg" alt="Printed pattern lifting fabric into a curved form" loading="lazy"></button><figcaption>Printed result</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge parameter study"><img src="img/fea_matrix.jpg" alt="Grid of dome simulations varying pressure and length" loading="lazy"></button><figcaption>Parameter study</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge growth gradient"><img src="img/fea_gradient1.jpg" alt="Sepal surface colored by growth" loading="lazy"></button><figcaption>Growth gradient</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge curvature study"><img src="img/fea_curvature.jpg" alt="Wireframe of sepal curvature" loading="lazy"></button><figcaption>Curvature</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="proj" id="coffee"><div class="wrap">
+  <div class="head">
+    <div><h2>Coffee machine</h2><div class="role">Design Studio, Cornell · Fusion 360 · 2025</div></div>
+    <p>A countertop coffee machine modeled overnight: a tapered body, soft radii and a rounded head over the cup.</p>
+  </div>
+  <div class="grid g4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+    <figure class="fig fit"><button type="button" aria-label="Enlarge side view"><img src="img/coffee_side.jpg" alt="Side view of the coffee machine" loading="lazy"></button><figcaption>Side</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge front view"><img src="img/coffee_front.jpg" alt="Front view of the coffee machine" loading="lazy"></button><figcaption>Front</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge top view"><img src="img/coffee_top.jpg" alt="Top view of the coffee machine" loading="lazy"></button><figcaption>Top</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge construction view"><img src="img/coffee_sheet.jpg" alt="Side view with construction sketches" loading="lazy"></button><figcaption>Construction</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="proj" id="cad"><div class="wrap">
+  <div class="head">
+    <div><h2>Floor plans and a robot arm</h2><div class="role">AutoCAD · Fusion 360</div></div>
+    <p>An apartment planned room by room with furniture to scale, a residential plan with elevations, and a robot arm assembly.</p>
+  </div>
+  <div class="grid">
+    <figure class="fig fit dark"><button type="button" aria-label="Enlarge apartment plan"><img src="img/cad_apartment.jpg" alt="Two-level apartment floor plan" loading="lazy"></button><figcaption>Apartment, two levels</figcaption></figure>
+    <figure class="fig fit dark"><button type="button" aria-label="Enlarge residence plan"><img src="img/cad_residence.jpg" alt="Residential floor plan with elevations" loading="lazy"></button><figcaption>Residence, plan and elevations</figcaption></figure>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <figure class="fig fit"><button type="button" aria-label="Enlarge robot starting position"><img src="img/robot_start.jpg" alt="Robot assembly in its starting position" loading="lazy"></button><figcaption>Robot, starting position</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge robot final position"><img src="img/robot_final.jpg" alt="Robot assembly in its final position" loading="lazy"></button><figcaption>Final position</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge arm"><img src="img/robot_arm.jpg" alt="Arm sub-assembly" loading="lazy"></button><figcaption>Arm</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge claw"><img src="img/robot_claw.jpg" alt="Claw with curved fingers" loading="lazy"></button><figcaption>Claw</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="proj" id="tool"><div class="wrap">
+  <div class="head">
+    <div><h2>A design tool that grows forms from nature</h2><div class="role">Formutis · Research Engineer · 2026–present</div></div>
+    <p>Name a problem, and the tool finds living systems that solve it, pulls out their growth rules and grows a 3D-printable design.</p>
+  </div>
+  <div class="grid g3">
+    <figure class="fig"><button type="button" aria-label="Enlarge leaf design"><img src="img/bm_view_leaf.jpg" alt="Branching design grown from leaf vein rules" loading="lazy"></button><figcaption>From leaf veins</figcaption></figure>
+    <figure class="fig"><button type="button" aria-label="Enlarge termite design"><img src="img/bm_view_termite.jpg" alt="Porous design grown from termite mound rules" loading="lazy"></button><figcaption>From a termite mound</figcaption></figure>
+    <figure class="fig fit"><button type="button" aria-label="Enlarge result card"><img src="img/biomorph_card_sunflower.jpg" alt="Result card for a sunflower-inspired pin-fin design" loading="lazy"></button><figcaption>Result card</figcaption></figure>
+  </div>
+  <p class="note">Screens from an example run.</p>
+</div></section>
+
+<style>
+.about{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line);background:var(--tile)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.about h2{font-size:clamp(28px,3.4vw,40px)}
+.about p{margin:14px 0 0;color:var(--soft);max-width:32em}
+.about dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;align-content:start}
+.about dt{color:var(--soft)}.about dd{margin:0}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;z-index:20;background:#000d;display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:24px;cursor:pointer}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <div><h2>About</h2><p>Information Science student at Cornell. I like work that starts with how something grows or behaves and ends with a thing you can hold, print or use.</p></div>
+  <dl>
+    <dt>Email</dt><dd><a href="mailto:esc229@cornell.edu">esc229@cornell.edu</a></dd>
+    <dt>Phone</dt><dd>(914) 584-9985</dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/elise-carpenter-">linkedin.com/in/elise-carpenter-</a></dd>
+    <dt>Tools</dt><dd>Rhino, Grasshopper, Fusion 360, AutoCAD, 3D printing, Excel, PowerPoint</dd>
+  </dl>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="Close">×</button></div>
+
+<script>
+{
+const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),x=document.getElementById('lbx');let last=null;
+document.querySelectorAll('.fig button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');im.src=i.src;im.alt=i.alt;last=b;lb.classList.add('on');x.focus();}));
+const close=()=>{lb.classList.remove('on');im.removeAttribute('src');if(last)last.focus();};
+x.addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
+}
+</script>
+</body>
+</html>
